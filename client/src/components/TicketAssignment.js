@@ -37,7 +37,7 @@ const TicketAssignment = ({ ticket, onTicketUpdated }) => {
     const fetchStaff = async () => {
         try {
             // Use the axios instance with the global interceptor (assumed fix from earlier steps)
-            const response = await axios.get('${process.env.REACT_APP_BACKEND_URL}/api/users/staff'); 
+            const response = await axios.get(`${process.env.REACT_APP_BACKEND_URL}/api/users/staff`); 
             return response.data;
         } catch (error) {
             console.error('Failed to fetch staff list:', error);

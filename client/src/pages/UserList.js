@@ -6,7 +6,7 @@ import axios from 'axios';
 import { useAuth } from '../AuthContext';
 import ManagerRoute from '../components/ManagerRoute'; // Ensures this page is wrapped securely
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API_URL = '${BACKEND_URL}/api/users';
+const API_URL = `${BACKEND_URL}/api/users`;
 
 // --- Styled Components (Reusing styles from ClientList) ---
 

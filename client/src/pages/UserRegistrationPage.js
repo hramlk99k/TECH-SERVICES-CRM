@@ -5,7 +5,7 @@ import { useAuth } from '../AuthContext';
 
 // Define the API base URL
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API_URL = '${process.env.REACT_APP_BACKEND_URL}/api/users/register'; 
+const API_URL = `${process.env.REACT_APP_BACKEND_URL}/api/users/register`; 
 
 // --- Styled Components ---
 

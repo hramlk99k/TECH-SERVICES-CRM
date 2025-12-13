@@ -64,7 +64,7 @@ const AnalyticsDashboard = () => {
         setLoading(true);
         try {
             // FIX: Using the correct, simple endpoint /api/analytics
-            const response = await axios.get('${process.env.REACT_APP_BACKEND_URL}/api/analytics', { 
+            const response = await axios.get(`${process.env.REACT_APP_BACKEND_URL}/api/analytics`, { 
             // Note: If you have a proxy set up in package.json, you can use '/api/analytics' 
             // without the full domain. Using full domain for robustness here.
                 headers: { Authorization: `Bearer ${user.token}` },

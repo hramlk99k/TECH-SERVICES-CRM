@@ -35,7 +35,7 @@ export const AuthProvider = ({ children }) => {
     const login = async (email, password) => { 
         try {
             // FIX: Sending { email, password } to match the server controller's expectation
-            const { data } = await API.post('${process.env.REACT_APP_BACKEND_URL}/api/users/login', { email, password });
+            const { data } = await API.post(`${process.env.REACT_APP_BACKEND_URL}/api/users/login`, { email, password });
             
             // Success: Store user details and token
             setUser({

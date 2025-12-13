@@ -6,7 +6,7 @@ import axios from 'axios';
 import { useAuth } from '../AuthContext';
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
-const API_URL = '${process.env.REACT_APP_BACKEND_URL}/api/users/profile'; 
+const API_URL = `${process.env.REACT_APP_BACKEND_URL}/api/users/profile`; 
 
 const ProfileContainer = styled.div`
     max-width: 600px;

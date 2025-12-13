@@ -9,7 +9,7 @@ const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 export const fetchClients = async () => {
     try {
         // GET request to http://localhost:5000/api/clients
-        const response = await axios.get('${process.env.REACT_APP_BACKEND_URL}/api/clients');
+        const response = await axios.get(`${process.env.REACT_APP_BACKEND_URL}/api/clients`);
         return response.data; // The list of clients
     } catch (error) {
         console.error('Error fetching clients:', error);
@@ -20,7 +20,7 @@ export const fetchClients = async () => {
 export const createClient = async (clientData) => {
     try {
         // POST request to http://localhost:5000/api/clients
-        const response = await axios.post('${process.env.REACT_APP_BACKEND_URL}/api/clients', clientData);
+        const response = await axios.post(`${process.env.REACT_APP_BACKEND_URL}/api/clients`, clientData);
         return response.data; // The newly created client object
     } catch (error) {
         console.error('Error creating client:', error);
@@ -30,7 +30,7 @@ export const createClient = async (clientData) => {
 export const createTicket = async (ticketData) => { 
     try {
         // POST request to http://localhost:5000/api/tickets
-        const response = await axios.post('${process.env.REACT_APP_BACKEND_URL}/api/tickets', ticketData);
+        const response = await axios.post(`${process.env.REACT_APP_BACKEND_URL}/api/tickets`, ticketData);
         return response.data; // The newly created ticket object
     } catch (error) {
         console.error('Error creating ticket:', error);
@@ -41,7 +41,7 @@ export const createTicket = async (ticketData) => {
 export const fetchTickets = async () => {
    try {
         // GET request to http://localhost:5000/api/tickets
-        const response = await axios.get('${process.env.REACT_APP_BACKEND_URL}/api/tickets');
+        const response = await axios.get(`${process.env.REACT_APP_BACKEND_URL}/api/tickets`);
         return response.data; // The list of tickets, populated with client names
     } catch (error) {
         console.error('Error fetching tickets:', error);
