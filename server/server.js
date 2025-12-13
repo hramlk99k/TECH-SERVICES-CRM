@@ -9,22 +9,46 @@ const mongoose = require('mongoose');
 // Import Routes
 const clientRoutes = require('./routes/clientRoutes');
 const ticketRoutes = require('./routes/ticketRoutes');
-const userRoutes = require('./routes/userRoutes'); // Ensure this path is correct
+const userRoutes = require('./routes/userRoutes');
 const analyticsRoutes = require('./routes/analyticsRoutes');
 
 // 2. Define Variables
 const PORT = process.env.PORT || 5000;
 const MONGO_URI = process.env.MONGO_URI; 
 
+// 🚨 CRITICAL: Define the Production Frontend URL from Vercel
+// You MUST replace 'YOUR-VERCEL-FRONTEND-URL.vercel.app' with the exact live domain Vercel gave you.
+const FRONTEND_URL = 'https://tech-services-client.vercel.app/'; 
+// If you are testing locally, set this to: 'http://localhost:3000'
+
 // 3. Create the Express application instance
 const app = express();
 
-// 4. Middleware (CRITICAL ORDER: json parser first, then CORS)
-app.use(express.json()); // Essential for parsing JSON bodies (req.body)
-app.use(cors());         
+// ----------------------------------------------------
+// 4. Middleware (CRITICAL: CORS Fix)
+// ----------------------------------------------------
+
+// Essential for parsing JSON bodies (req.body)
+app.use(express.json()); 
+
+// New: Configure CORS to strictly allow your Vercel frontend domain
+const corsOptions = {
+    // Allows requests ONLY from your Vercel frontend URL
+    origin: FRONTEND_URL, 
+    // This is required if you use cookies, sessions, or authorization headers
+    credentials: true,
+    // Define the methods your frontend can use
+    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
+    // Define the headers your frontend can send
+    allowedHeaders: ['Content-Type', 'Authorization'],
+};
+
+// Apply the strict CORS configuration
+app.use(cors(corsOptions)); 
+// If using cookies/sessions, you may also need: app.set('trust proxy', 1);
 
 // ----------------------------------------------------
-// 5. Route Definitions (MUST come before connectDB call)
+// 5. Route Definitions
 // ----------------------------------------------------
 app.use('/api/clients', clientRoutes);
 app.use('/api/tickets', ticketRoutes);
@@ -37,7 +61,7 @@ app.get('/', (req, res) => {
 });
 
 
-// 6. Database Connection Function
+// 6. Database Connection Function (No changes needed here)
 const connectDB = async () => {
     try {
         await mongoose.connect(MONGO_URI);
