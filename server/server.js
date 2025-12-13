@@ -18,7 +18,7 @@ const MONGO_URI = process.env.MONGO_URI;
 
 // 🚨 CRITICAL: Define the Production Frontend URL from Vercel
 // You MUST replace 'YOUR-VERCEL-FRONTEND-URL.vercel.app' with the exact live domain Vercel gave you.
-const FRONTEND_URL = 'tech-services-client.vercel.app'; 
+const FRONTEND_URL = 'https://tech-services-client.vercel.app'; 
 // If you are testing locally, set this to: 'http://localhost:3000'
 
 // 3. Create the Express application instance
