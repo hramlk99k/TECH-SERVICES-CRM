@@ -27,7 +27,7 @@ const app = express();
 // ----------------------------------------------------
 // 4. Middleware (CRITICAL: CORS Fix)
 // ----------------------------------------------------
-
+app.use(cors(corsOptions)); 
 // Essential for parsing JSON bodies (req.body)
 app.use(express.json()); 
 
@@ -44,7 +44,7 @@ const corsOptions = {
 };
 
 // Apply the strict CORS configuration
-app.use(cors(corsOptions)); 
+
 // If using cookies/sessions, you may also need: app.set('trust proxy', 1);
 
 // ----------------------------------------------------
