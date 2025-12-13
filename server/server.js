@@ -18,7 +18,7 @@ const MONGO_URI = process.env.MONGO_URI;
 
 // 🚨 CRITICAL: Define the Production Frontend URL from Vercel
 // You MUST replace 'YOUR-VERCEL-FRONTEND-URL.vercel.app' with the exact live domain Vercel gave you.
-const FRONTEND_URL = 'https://tech-services-client-3f9awo3lu-hira-maliks-projects-0d3fdd41.vercel.app  '; 
+const FRONTEND_URL = 'https://tech-services-client-3f9awo3lu-hira-maliks-projects-0d3fdd41.vercel.app'; 
 // If you are testing locally, set this to: 'http://localhost:3000'
 
 // 3. Create the Express application instance
@@ -38,7 +38,7 @@ const corsOptions = {
     // This is required if you use cookies, sessions, or authorization headers
     credentials: true,
     // Define the methods your frontend can use
-    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
+    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
     // Define the headers your frontend can send
     allowedHeaders: ['Content-Type', 'Authorization'],
 };
