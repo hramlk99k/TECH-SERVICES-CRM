@@ -27,11 +27,6 @@ const app = express();
 // ----------------------------------------------------
 // 4. Middleware (CRITICAL: CORS Fix)
 // ----------------------------------------------------
-app.use(cors(corsOptions)); 
-// Essential for parsing JSON bodies (req.body)
-app.use(express.json()); 
-
-// New: Configure CORS to strictly allow your Vercel frontend domain
 const corsOptions = {
     // Allows requests ONLY from your Vercel frontend URL
     origin: FRONTEND_URL, 
@@ -42,6 +37,12 @@ const corsOptions = {
     // Define the headers your frontend can send
     allowedHeaders: ['Content-Type', 'Authorization'],
 };
+app.use(cors(corsOptions)); 
+// Essential for parsing JSON bodies (req.body)
+app.use(express.json()); 
+
+// New: Configure CORS to strictly allow your Vercel frontend domain
+
 
 // Apply the strict CORS configuration
 
